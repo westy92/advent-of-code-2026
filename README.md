@@ -16,10 +16,19 @@ Each day has a `day_N_test.go` that checks both parts against the puzzle's examp
 ```shell
 go test ./...
 go test -run Day1 ./...      # one day
+go test -run Day1/part_2 ./... # one part
 ```
+
+A test looks like this:
+
+```go
+func TestDay1(t *testing.T) { checkDay(t, 1, day1Example, 142, 0) }
+```
+
+If you don't know an answer yet, put any placeholder: the failing test prints what your code returned (`got 1234, want 0`).
 
 ## Adding a day
 
 1. Create `day_N.go` with `dayNpart1(lines []string) int` and `dayNpart2(lines []string) int`.
 2. Register it in the `days` map in `main.go`.
-3. Add `day_N_test.go` using the example from the puzzle text.
+3. Add `day_N_test.go` with the example from the puzzle text.
