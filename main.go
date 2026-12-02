@@ -10,6 +10,7 @@ type part func(lines []string) int
 
 var days = map[int][2]part{
 	1: {day1part1, day1part2},
+	2: {day2part1, day2part2},
 }
 
 func main() {
