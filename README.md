@@ -19,10 +19,15 @@ go test -run Day1 ./...      # one day
 go test -run Day1/part_2 ./... # one part
 ```
 
-A test looks like this:
+Each test is a table of cases: the part, the example input, and the expected answer. Add as many rows per part as the puzzle gives examples:
 
 ```go
-func TestDay1(t *testing.T) { checkDay(t, 1, day1Example, 142, 0) }
+func TestDay2(t *testing.T) {
+	runCases(t, 2, []testCase{
+		{part: 1, input: day2Example, want: 142},
+		{part: 2, input: "a different example", want: 281},
+	})
+}
 ```
 
 If you don't know an answer yet, put any placeholder: the failing test prints what your code returned (`got 1234, want 0`).

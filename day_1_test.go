@@ -26,4 +26,9 @@ const day1Example = `
 76
 `
 
-func TestDay1(t *testing.T) { checkDay(t, 1, day1Example, 186276, 193050) }
+func TestDay1(t *testing.T) {
+	runCases(t, 1, []testCase{
+		{part: 1, input: day1Example, want: 186276},
+		{part: 2, input: day1Example, want: 193050},
+	})
+}

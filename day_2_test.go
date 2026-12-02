@@ -2,11 +2,15 @@ package main
 
 import "testing"
 
-func TestDay2Part1Example1(t *testing.T) { checkDayPart(t, 2, 1, "roygbv", 11) }
-func TestDay2Part1Example2(t *testing.T) { checkDayPart(t, 2, 1, "vbgyor", 30) }
-func TestDay2Part1Example3(t *testing.T) { checkDayPart(t, 2, 1, "vvvvvv", 35) }
+func TestDay2(t *testing.T) {
+	runCases(t, 2, []testCase{
+		{part: 1, input: "roygbv", want: 11},
+		{part: 1, input: "vbgyor", want: 30},
+		{part: 1, input: "vvvvvv", want: 35},
 
-func TestDay2Part2Example1(t *testing.T) { checkDayPart(t, 2, 2, "rybryb", 32) }
-func TestDay2Part2Example2(t *testing.T) { checkDayPart(t, 2, 2, "vrvbvg", 33) }
-func TestDay2Part2Example3(t *testing.T) { checkDayPart(t, 2, 2, "groovyyoyo", 55) }
-func TestDay2Part2Example4(t *testing.T) { checkDayPart(t, 2, 2, "roygbvroygbvroygbv", 103) }
+		{part: 2, input: "rybryb", want: 32},
+		{part: 2, input: "vrvbvg", want: 33},
+		{part: 2, input: "groovyyoyo", want: 55},
+		{part: 2, input: "roygbvroygbvroygbv", want: 103},
+	})
+}

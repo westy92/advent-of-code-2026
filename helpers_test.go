@@ -12,19 +12,27 @@ func example(s string) []string {
 	return strings.Split(strings.Trim(s, "\n"), "\n")
 }
 
-// checkDay runs both parts of a day against the puzzle example.
-func checkDay(t *testing.T, day int, input string, want1, want2 int) {
+// testCase is one example from a puzzle: which part it's for, the example
+// input, and the expected answer.
+type testCase struct {
+	part  int
+	input string
+	want  int
+}
+
+// runCases runs each case as a subtest named "part N #k".
+func runCases(t *testing.T, day int, cases []testCase) {
 	t.Helper()
-	for i, want := range []int{want1, want2} {
-		part := i + 1
-		t.Run(fmt.Sprintf("part %d", part), func(t *testing.T) {
-			checkDayPart(t, day, part, input, want)
+	seen := map[int]int{}
+	for _, tc := range cases {
+		seen[tc.part]++
+		t.Run(fmt.Sprintf("part %d #%d", tc.part, seen[tc.part]), func(t *testing.T) {
+			checkDayPart(t, day, tc.part, tc.input, tc.want)
 		})
 	}
 }
 
 // checkDayPart runs one part (1 or 2) of a day against an example.
-// Use it directly when a puzzle gives a different example for each part.
 func checkDayPart(t *testing.T, day, part int, input string, want int) {
 	t.Helper()
 	parts, ok := days[day]
